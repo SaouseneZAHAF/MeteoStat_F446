@@ -1,0 +1,183 @@
+ST Edge AI Core v2.2.0-20266 2adc00962
+Created date          : 2025-12-05 11:35:42
+Parameters            : generate --target stm32f4 --name model_ia -m D:/Users/user/Downloads/Nouveau dossier/Nouveau dossier/model_int8.tflite --compression none --verbosity 1 --workspace D:/Temps/mxAI_workspace455232780310010696217068464491336 --output C:/Users/user/.stm32cubemx/model_ia_output
+
+Exec/report summary (generate)
+-----------------------------------------------------------------------------------------------------------------------------
+model file         :   D:\Users\user\Downloads\Nouveau dossier\Nouveau dossier\model_int8.tflite                             
+type               :   tflite                                                                                                
+c_name             :   model_ia                                                                                              
+compression        :   none                                                                                                  
+options            :   allocate-inputs, allocate-outputs                                                                     
+optimization       :   balanced                                                                                              
+target/series      :   stm32f4                                                                                               
+workspace dir      :   D:\Temps\mxAI_workspace455232780310010696217068464491336                                              
+output dir         :   C:\Users\user\.stm32cubemx\model_ia_output                                                            
+model_fmt          :   ss/sa per channel                                                                                     
+model_name         :   model_int8                                                                                            
+model_hash         :   0xcc3db6914f461883c481fb51eb0d9c7f                                                                    
+params #           :   801 items (948 B)                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------
+input 1/1          :   'serving_default_ke.._tensor_50', int8(1x7x1), 7 Bytes, QLinear(0.003596465,-128,int8), activations   
+output 1/1         :   'gemm_6', int8(1x1), 1 Bytes, QLinear(0.003620947,-128,int8), activations                             
+macc               :   801                                                                                                   
+weights (ro)       :   948 B (948 B) (1 segment) / -2,256(-70.4%) vs float model                                             
+activations (rw)   :   376 B (376 B) (1 segment) *                                                                           
+ram (total)        :   376 B (376 B) = 376 + 0 + 0                                                                           
+-----------------------------------------------------------------------------------------------------------------------------
+(*) 'input'/'output' buffers are allocated in the activations buffer
+
+Model name - model_int8
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+m_id   layer (type,original)                      oshape          param/size     macc                     connected to   | c_size          c_macc          c_type         
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+0      serving_default_ke.._tensor_50 (Input, )   [b:1,h:7,c:1]                                                          |                                 
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+3      reshape_3 (Reshape, RESHAPE)               [b:1,c:7]                             serving_default_ke.._tensor_50   |                                 
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+4      tfl_pseudo_qconst5 (Placeholder, )         [b:32,c:7]      224/224                                                | +128(+57.1%)    +256(+100.0%)   Dense_[0]      
+       tfl_pseudo_qconst4 (Placeholder, )         [b:32]          32/128                                                 | -128(-100.0%)                   
+       gemm_4 (Gemm, FULLY_CONNECTED)             [b:1,c:32]                      256                        reshape_3   |                 -256(-100.0%)   
+                                                                                                    tfl_pseudo_qconst5   | 
+                                                                                                    tfl_pseudo_qconst4   | 
+       nl_4_nl (Nonlinearity, FULLY_CONNECTED)    [b:1,c:32]                       32                           gemm_4   |                 -32(-100.0%)    
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+5      tfl_pseudo_qconst3 (Placeholder, )         [b:16,c:32]     512/512                                                | +64(+12.5%)     +528(+100.0%)   Dense_[1]      
+       tfl_pseudo_qconst2 (Placeholder, )         [b:16]          16/64                                                  | -64(-100.0%)                    
+       gemm_5 (Gemm, FULLY_CONNECTED)             [b:1,c:16]                      528                          nl_4_nl   |                 -528(-100.0%)   
+                                                                                                    tfl_pseudo_qconst3   | 
+                                                                                                    tfl_pseudo_qconst2   | 
+       nl_5_nl (Nonlinearity, FULLY_CONNECTED)    [b:1,c:16]                       16                           gemm_5   |                 -16(-100.0%)    
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+6      tfl_pseudo_qconst1 (Placeholder, )         [b:1,c:16]      16/16                                                  | +4(+25.0%)      +17(+100.0%)    Dense_[o][2]   
+       tfl_pseudo_qconst (Placeholder, )          [b:1]           1/4                                                    | -4(-100.0%)                     
+       gemm_6 (Gemm, FULLY_CONNECTED)             [b:1,c:1]                        17                          nl_5_nl   |                 -17(-100.0%)    
+                                                                                                    tfl_pseudo_qconst1   | 
+                                                                                                     tfl_pseudo_qconst   | 
+------ ------------------------------------------ --------------- ------------ ------ -------------------------------- --- --------------- --------------- -------------- 
+model/c-model: macc=849/801 -48(-5.7%) weights=948/948  activations=--/376 io=--/0
+
+
+
+Generated C-graph summary
+------------------------------------------------------------------------------------------------------------------------
+model name            : model_int8
+c-name                : model_ia
+c-node #              : 3
+c-array #             : 13
+activations size      : 376 (1 segment)
+weights size          : 948 (1 segment)
+macc                  : 801
+inputs                : ['serving_default_keras_tensor_50_output']
+outputs               : ['gemm_6_output']
+
+C-Arrays (13)
+------ ---------------------------------------- ----------- ------------------------- ----------- --------- 
+c_id   name (*_array)                           item/size   domain/mem-pool           c-type      comment   
+------ ---------------------------------------- ----------- ------------------------- ----------- --------- 
+0      gemm_4_bias                              32/128      weights/weights           const s32             
+1      gemm_4_output                            32/32       activations/**default**   s8                    
+2      gemm_4_scratch0                          167/334     activations/**default**   s16                   
+3      gemm_4_weights                           224/224     weights/weights           const s8              
+4      gemm_5_bias                              16/64       weights/weights           const s32             
+5      gemm_5_output                            16/16       activations/**default**   s8                    
+6      gemm_5_scratch0                          112/224     activations/**default**   s16                   
+7      gemm_5_weights                           512/512     weights/weights           const s8              
+8      gemm_6_bias                              1/4         weights/weights           const s32             
+9      gemm_6_output                            1/1         activations/**default**   s8          /output   
+10     gemm_6_scratch0                          16/32       activations/**default**   s16                   
+11     gemm_6_weights                           16/16       weights/weights           const s8              
+12     serving_default_keras_tensor_50_output   7/7         activations/**default**   s8          /input    
+------ ---------------------------------------- ----------- ------------------------- ----------- --------- 
+
+C-Layers (3)
+------ ---------------- ---- ------------ ------ ----- ------------------------------------------- ------------------ 
+c_id   name (*_layer)   id   layer_type   macc   rom   tensors                                     shape (array id)   
+------ ---------------- ---- ------------ ------ ----- ------------------------------------------- ------------------ 
+0      gemm_4           4    Dense        256    352   I: serving_default_keras_tensor_50_output   int8(1x7x1) (12)   
+                                                       S: gemm_4_scratch0                                             
+                                                       W: gemm_4_weights                           int8(32x7) (3)     
+                                                       W: gemm_4_bias                              int32(32) (0)      
+                                                       O: gemm_4_output                            int8(1x32) (1)     
+------ ---------------- ---- ------------ ------ ----- ------------------------------------------- ------------------ 
+1      gemm_5           5    Dense        528    576   I: gemm_4_output                            int8(1x32) (1)     
+                                                       S: gemm_5_scratch0                                             
+                                                       W: gemm_5_weights                           int8(16x32) (7)    
+                                                       W: gemm_5_bias                              int32(16) (4)      
+                                                       O: gemm_5_output                            int8(1x16) (5)     
+------ ---------------- ---- ------------ ------ ----- ------------------------------------------- ------------------ 
+2      gemm_6           6    Dense        17     20    I: gemm_5_output                            int8(1x16) (5)     
+                                                       S: gemm_6_scratch0                                             
+                                                       W: gemm_6_weights                           int8(1x16) (11)    
+                                                       W: gemm_6_bias                              int32(1) (8)       
+                                                       O: gemm_6_output                            int8(1x1) (9)      
+------ ---------------- ---- ------------ ------ ----- ------------------------------------------- ------------------ 
+
+
+
+Number of operations per c-layer
+------- ------ ---------------- ----- ------------ 
+c_id    m_id   name (type)        #op         type 
+------- ------ ---------------- ----- ------------ 
+0       4      gemm_4 (Dense)     256   smul_s8_s8 
+1       5      gemm_5 (Dense)     528   smul_s8_s8 
+2       6      gemm_6 (Dense)      17   smul_s8_s8 
+------- ------ ---------------- ----- ------------ 
+total                             801 
+
+Number of operation types
+---------------- ----- ----------- 
+operation type       #           % 
+---------------- ----- ----------- 
+smul_s8_s8         801      100.0% 
+
+Complexity report (model)
+------ -------------------- ------------------------- ------------------------- ------ 
+m_id   name                 c_macc                    c_rom                     c_id   
+------ -------------------- ------------------------- ------------------------- ------ 
+4      tfl_pseudo_qconst5   ||||||||          32.0%   ||||||||||        37.1%   [0]    
+5      tfl_pseudo_qconst3   ||||||||||||||||  65.9%   ||||||||||||||||  60.8%   [1]    
+6      tfl_pseudo_qconst1   |                  2.1%   |                  2.1%   [2]    
+------ -------------------- ------------------------- ------------------------- ------ 
+macc=801 weights=948 act=376 ram_io=0
+ 
+ Requested memory size by section - "stm32f4" target
+ ------------------------------ -------- -------- ------- ----- 
+ module                             text   rodata    data   bss 
+ ------------------------------ -------- -------- ------- ----- 
+ NetworkRuntime1020_CM4_GCC.a      9,376        0       0     0 
+ model_ia.o                          544      401   1,556   112 
+ model_ia_data.o                      48       16      88     0 
+ lib (toolchain)*                  1,652        0       0     0 
+ ------------------------------ -------- -------- ------- ----- 
+ RT total**                       11,620      417   1,644   112 
+ ------------------------------ -------- -------- ------- ----- 
+ weights                               0      952       0     0 
+ activations                           0        0       0   376 
+ io                                    0        0       0     0 
+ ------------------------------ -------- -------- ------- ----- 
+ TOTAL                            11,620    1,369   1,644   488 
+ ------------------------------ -------- -------- ------- ----- 
+ *  toolchain objects (libm/libgcc*)
+ ** RT AI runtime objects (kernels+infrastructure)
+  
+  Summary - "stm32f4" target
+  ---------------------------------------------------
+               FLASH (ro)      %*   RAM (rw)       % 
+  ---------------------------------------------------
+  RT total         13,681   93.5%      1,756   82.4% 
+  ---------------------------------------------------
+  TOTAL            14,633              2,132         
+  ---------------------------------------------------
+  *  rt/total
+
+
+Generated files (7)
+------------------------------------------------------------------- 
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia_data_params.h   
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia_data_params.c   
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia_data.h          
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia_data.c          
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia_config.h        
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia.h               
+C:\Users\user\.stm32cubemx\model_ia_output\model_ia.c               

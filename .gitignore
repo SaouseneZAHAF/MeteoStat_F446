@@ -1,0 +1,43 @@
+# Fichiers de build et compilation
+Debug/
+Release/
+*.o
+*.d
+*.su
+*.cyclo
+*.elf
+*.list
+*.map
+*.bin
+*.hex
+*.axf
+
+# Fichiers IDE
+.vscode/
+.idea/
+.settings/
+.project
+.cproject
+*.launch
+*.swp
+*.swo
+*~
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers temporaires
+*.tmp
+*.bak
+*.log
+
+# Fichiers CubeMX
+*.mxproject
+*.ioc.bak
+
+# Fichiers de dépendances (si vous utilisez des packages)
+*.zip
+*.tar.gz
+
